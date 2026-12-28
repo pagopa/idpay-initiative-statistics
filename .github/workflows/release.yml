@@ -10,15 +10,15 @@ on:
       - '**.md'
       - '.**'
 
-permissions:
-  packages: write
-  contents: write
+permissions: {}
 
 
 jobs:
   checkout:
     name: 🔖 Checkout Repository
     runs-on: ubuntu-22.04
+    permissions:
+      contents: read
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -29,6 +29,9 @@ jobs:
     name: 🚀 Release
     runs-on: ubuntu-22.04
     needs: checkout
+    permissions:
+      contents: write
+      packages: write
     steps:
       - name: 🚀 release + docker
         # https://github.com/pagopa/github-actions-template/releases/tag/v2.8.3

@@ -27,10 +27,8 @@ on:
         required: false
         default: 'release-dev'
 
-permissions:
-  contents: read
-  packages: write
-  
+permissions: {}
+
 env:
   # branch choosed by workflow_dispatch or by push event
   CURRENT_BRANCH: ${{ github.event.inputs.branch || github.ref_name }}
@@ -39,6 +37,8 @@ jobs:
   checkout:
     name: 🔖 Checkout Repository
     runs-on: ubuntu-22.04
+    permissions:
+      contents: read
     steps:
       - name: Checkout code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -49,6 +49,9 @@ jobs:
     name: 📦 Docker Build and Push
     needs: checkout
     runs-on: ubuntu-22.04
+    permissions:
+      contents: read
+      packages: write
     if: ${{ github.event_name == 'push' || github.event.inputs.docker_build_enabled == 'true' }}
     steps:
       - name: Checkout code
@@ -66,6 +69,8 @@ jobs:
     name: 🅰️ Azure DevOps Pipeline Trigger
     needs: docker-build
     runs-on: ubuntu-22.04
+    permissions:
+      contents: read
     if: |
       always() &&
       needs.docker-build.result != 'failure' &&
